@@ -8,7 +8,10 @@ const connectDB = async () => {
 
   if (primaryURI) {
     try {
-      const connection = await mongoose.connect(primaryURI);
+      const connection = await mongoose.connect(primaryURI, {
+        dbName: "todolist",
+      });
+
       console.log(`MongoDB connected: ${connection.connection.host}`);
       return;
     } catch (error) {
@@ -22,7 +25,9 @@ const connectDB = async () => {
     const uri = memoryServer.getUri();
     const connection = await mongoose.connect(uri);
 
-    console.log(`MongoDB connected in-memory: ${connection.connection.host}`);
+    console.log(
+      `MongoDB connected in-memory: ${connection.connection.host}`
+    );
   } catch (error) {
     console.error("MongoDB connection error:", error.message);
     process.exit(1);
